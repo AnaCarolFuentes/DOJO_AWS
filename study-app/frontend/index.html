@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBoost - Reforço de Estudos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Carol's studies</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a></li>
+                <li><a href="#subjects" class="nav-link" data-section="subjects">
+                    <i class="fas fa-book"></i> Matérias
+                </a></li>
+                <li><a href="#flashcards" class="nav-link" data-section="flashcards">
+                    <i class="fas fa-cards-blank"></i> Flashcards
+                </a></li>
+                <li><a href="#pomodoro" class="nav-link" data-section="pomodoro">
+                    <i class="fas fa-clock"></i> Pomodoro
+                </a></li>
+                <li><a href="#progress" class="nav-link" data-section="progress">
+                    <i class="fas fa-chart-bar"></i> Progresso
+                </a></li>
+                <li><a href="#ai-assistant" class="nav-link" data-section="ai-assistant">
+                    <i class="fas fa-robot"></i> Braço Direito da Carol
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Visão geral dos seus estudos</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-hours">0h</h3>
+                            <p>Horas estudadas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-cards-blank"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="cards-due">0</h3>
+                            <p>Cards para revisar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="streak">0</h3>
+                            <p>Dias consecutivos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-sessions">
+                        <h3>Sessões Recentes</h3>
+                        <div id="recent-sessions-list"></div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <h3>Ações Rápidas</h3>
+                        <button class="action-btn" onclick="startQuickReview()">
+                            <i class="fas fa-play"></i> Revisão Rápida
+                        </button>
+                        <button class="action-btn" onclick="startPomodoro()">
+                            <i class="fas fa-clock"></i> Iniciar Pomodoro
+                        </button>
+                        <button class="action-btn" onclick="addQuickFlashcard()">
+                            <i class="fas fa-plus"></i> Novo Flashcard
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subjects Section -->
+            <section id="subjects" class="content-section">
+                <div class="section-header">
+                    <h1>Matérias</h1>
+                    <button class="btn-primary" onclick="showAddSubjectModal()">
+                        <i class="fas fa-plus"></i> Nova Matéria
+                    </button>
+                </div>
+                
+                <div class="subjects-grid" id="subjects-grid">
+                    <!-- Matérias serão carregadas aqui -->
+                </div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section id="flashcards" class="content-section">
+                <div class="section-header">
+                    <h1>Flashcards</h1>
+                    <div class="header-actions">
+                        <select id="subject-filter">
+                            <option value="">Todas as matérias</option>
+                        </select>
+                        <button class="btn-primary" onclick="showAddFlashcardModal()">
+                            <i class="fas fa-plus"></i> Novo Flashcard
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flashcard-container">
+                    <div id="flashcard-review" class="flashcard-review" style="display: none;">
+                        <div class="flashcard">
+                            <div class="flashcard-content">
+                                <div class="flashcard-question" id="flashcard-question"></div>
+                                <div class="flashcard-answer" id="flashcard-answer" style="display: none;"></div>
+                            </div>
+                            <div class="flashcard-actions">
+                                <button id="show-answer-btn" onclick="showAnswer()">Mostrar Resposta</button>
+                                <div id="difficulty-buttons" style="display: none;">
+                                    <button class="difficulty-btn easy" onclick="reviewCard(1)">Fácil</button>
+                                    <button class="difficulty-btn medium" onclick="reviewCard(2)">Médio</button>
+                                    <button class="difficulty-btn hard" onclick="reviewCard(3)">Difícil</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="flashcards-list" class="flashcards-list">
+                        <!-- Lista de flashcards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Section -->
+            <section id="pomodoro" class="content-section">
+                <div class="section-header">
+                    <h1>Timer Pomodoro</h1>
+                    <p>Técnica de produtividade com intervalos focados</p>
+                </div>
+                
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <div class="timer-time" id="timer-display">25:00</div>
+                            <div class="timer-label" id="timer-label">Foco</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-controls">
+                        <button id="start-timer" class="timer-btn start" onclick="startTimer()">
+                            <i class="fas fa-play"></i> Iniciar
+                        </button>
+                        <button id="pause-timer" class="timer-btn pause" onclick="pauseTimer()" style="display: none;">
+                            <i class="fas fa-pause"></i> Pausar
+                        </button>
+                        <button id="reset-timer" class="timer-btn reset" onclick="resetTimer()">
+                            <i class="fas fa-stop"></i> Resetar
+                        </button>
+                    </div>
+                    
+                    <div class="timer-settings">
+                        <div class="setting-group">
+                            <label>Matéria:</label>
+                            <select id="pomodoro-subject">
+                                <option value="">Selecione uma matéria</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>Tempo de Foco:</label>
+                            <input type="number" id="focus-time" value="25" min="1" max="60"> min
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>Tempo de Pausa:</label>
+                            <input type="number" id="break-time" value="5" min="1" max="30"> min
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="content-section">
+                <div class="section-header">
+                    <h1>Progresso</h1>
+                    <p>Acompanhe sua evolução nos estudos</p>
+                </div>
+                
+                <div class="progress-content">
+                    <div class="progress-chart">
+                        <h3>Horas por Matéria</h3>
+                        <div id="subjects-chart"></div>
+                    </div>
+                    
+                    <div class="progress-stats">
+                        <h3>Estatísticas Detalhadas</h3>
+                        <div id="detailed-stats"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant Section -->
+            <section id="ai-assistant" class="content-section">
+                <div class="section-header">
+                    <h1>🤖 Braço Direito da Carol</h1>
+                    <p>Seu assistente especializado em desenvolvimento e eletrônica</p>
+                </div>
+                
+                <div class="ai-container">
+                    <div class="ai-intro">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-welcome">
+                            <h3>Olá, Carol! 👋</h3>
+                            <p>Sou seu assistente especializado em:</p>
+                            <ul class="ai-capabilities">
+                                <li><i class="fas fa-code"></i> <strong>Desenvolvimento:</strong> Dicas de linguagens, APIs e ferramentas</li>
+                                <li><i class="fas fa-microchip"></i> <strong>Eletrônica:</strong> Circuitos, componentes e microcontroladores</li>
+                                <li><i class="fas fa-lightbulb"></i> <strong>Orientação:</strong> Como iniciar projetos e resolver problemas</li>
+                                <li><i class="fas fa-tools"></i> <strong>Mercado:</strong> Tecnologias em alta e boas práticas</li>
+                            </ul>
+                            <p class="ai-note">💡 <em>Não vou fazer seu código, mas vou te guiar para que você se torne uma dev ainda melhor!</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Mensagens aparecerão aqui -->
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="quick-questions">
+                                <span class="quick-label">Perguntas rápidas:</span>
+                                <button class="quick-btn" onclick="sendQuickQuestion('Como começar um projeto em Python?')">
+                                    🐍 Python
+                                </button>
+                                <button class="quick-btn" onclick="sendQuickQuestion('Quais APIs são populares para desenvolvimento web?')">
+                                    🌐 APIs Web
+                                </button>
+                                <button class="quick-btn" onclick="sendQuickQuestion('Como funciona um Arduino Uno?')">
+                                    🔧 Arduino
+                                </button>
+                                <button class="quick-btn" onclick="sendQuickQuestion('Diferença entre resistor e capacitor?')">
+                                    ⚡ Componentes
+                                </button>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <textarea 
+                                    id="chat-input" 
+                                    placeholder="Digite sua pergunta sobre desenvolvimento, eletrônica, microcontroladores..."
+                                    rows="3"
+                                ></textarea>
+                                <button id="send-message" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Enviar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-subject-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-subject-modal')">&times;</span>
+            <h2>Nova Matéria</h2>
+            <form id="add-subject-form">
+                <div class="form-group">
+                    <label for="subject-name">Nome da Matéria:</label>
+                    <input type="text" id="subject-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject-color">Cor:</label>
+                    <input type="color" id="subject-color" value="#3498db">
+                </div>
+                <button type="submit" class="btn-primary">Criar Matéria</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-flashcard-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-flashcard-modal')">&times;</span>
+            <h2>Novo Flashcard</h2>
+            <form id="add-flashcard-form">
+                <div class="form-group">
+                    <label for="flashcard-subject">Matéria:</label>
+                    <select id="flashcard-subject" required>
+                        <option value="">Selecione uma matéria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="flashcard-question">Pergunta:</label>
+                    <textarea id="flashcard-question" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="flashcard-answer">Resposta:</label>
+                    <textarea id="flashcard-answer" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Criar Flashcard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3 id="confirm-title">Confirmar Ação</h3>
+            </div>
+            <div class="confirm-body">
+                <p id="confirm-message">Tem certeza que deseja realizar esta ação?</p>
+                <div id="confirm-details" class="confirm-details"></div>
+            </div>
+            <div class="confirm-actions">
+                <button id="confirm-cancel" class="btn-secondary">Cancelar</button>
+                <button id="confirm-ok" class="btn-danger">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
